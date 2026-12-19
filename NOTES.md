@@ -1,0 +1,76 @@
+# ProcessGuard — Engineering Log
+
+This is the living lab notebook for the project. Every meaningful change, decision, and
+measurement is recorded here. Newest entries go at the top of their section.
+
+---
+
+## How to use this log
+
+- **Decision log:** dated, ADR-style. Records *what* was decided, *why*, and what was
+  rejected. Full ADRs live in `docs/adr/`.
+- **Progress log:** one entry per issue/task. Summary, files touched, commands run, and
+  results (tests/benchmarks).
+- **Benchmark results:** filled in by `scripts/benchmark.py`.
+- **Known issues / TODO:** open problems and follow-ups.
+- **Changelog:** human-readable release notes.
+
+---
+
+## Decision log
+
+### 2026-12-19 — Data source: built-in simulator
+- **Decision:** Ship a seeded process simulator as the primary data source.
+- **Why:** zero manual setup, no 1.3 GB downloads, fully reproducible, and we know the
+  ground-truth cause sensors — which lets us *quantitatively* evaluate root-cause
+  attribution.
+- **Rejected:** requiring a manual TEP download; committing large datasets to git.
+- **Follow-up:** optional auto-download TEP adapter as a stretch goal.
+- **ADR:** `docs/adr/0001-data-source.md`.
+
+### 2026-12-19 — Evaluation framing
+- **Decision:** Run-aware splits; window-level (30 samples, stride 10) plus point-level
+  detection metrics; thresholds calibrated on normal validation runs at ~1% FPR.
+- **Why:** prevents leakage and gives honest, comparable numbers.
+
+### 2026-12-19 — Stack
+- **Decision:** FastAPI + Pydantic v2 + SQLAlchemy 2.0/SQLite; React + TS + Vite +
+  react-plotly.js; ruff + mypy + pytest; ESLint + Prettier + tsc; GitHub Actions CI.
+- **Why:** standard, local-first, no Docker, easy for reviewers to run.
+
+---
+
+## Progress log
+
+### 2026-12-19 — Project kickoff
+- Wrote `PRD.md`, `NOTES.md`, `README.md`, and `docs/` skeleton.
+- Added repo config (`.gitignore`, `.editorconfig`, `LICENSE`).
+- Set up git, connected `origin`, pushed initial commit.
+- Created milestones, labels, and ordered issues.
+
+---
+
+## Benchmark results
+
+_Filled in by `scripts/benchmark.py` once models exist. See `docs/benchmarks.md`._
+
+---
+
+## Known issues / TODO
+
+- [ ] Implement simulator (M1).
+- [ ] Implement preprocessing pipeline (M2).
+- [ ] PCA monitoring (M3).
+- [ ] Isolation Forest (M4).
+- [ ] RF + XGBoost (M5).
+- [ ] Explainability + RCA evaluation (M6).
+- [ ] API + DB (M7).
+- [ ] Frontend (M8).
+- [ ] Benchmarks + polish (M9).
+
+---
+
+## Changelog
+
+### Unreleased
+- Initial repository scaffolding and documentation.
