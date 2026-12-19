@@ -42,6 +42,14 @@ measurement is recorded here. Newest entries go at the top of their section.
 
 ## Progress log
 
+### 2026-12-19 — M1 Simulator + M2 Preprocessing
+- Implemented the process simulator: 24 latent drivers, 28 sensors, 3 operating modes,
+  12 fault families, seeded per run, ground-truth cause sensors recorded.
+- Implemented the preprocessing pipeline: schema validation, constant-feature detection,
+  scaler fit on train-normal only, run-aware sliding windows, JSON config persistence.
+- Generated `data/processed/processguard.parquet` (234,000 rows, 390 runs, ~24 s).
+- `pytest`: 10 passing (simulator determinism/splits/faults, preprocessing leakage/windows).
+
 ### 2026-12-19 — Project kickoff
 - Wrote `PRD.md`, `NOTES.md`, `README.md`, and `docs/` skeleton.
 - Added repo config (`.gitignore`, `.editorconfig`, `LICENSE`).
