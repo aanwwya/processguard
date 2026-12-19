@@ -42,6 +42,18 @@ measurement is recorded here. Newest entries go at the top of their section.
 
 ## Progress log
 
+### 2026-12-19 — M3–M6 ML models, evaluation, explainability
+- Implemented PCA monitor (T²/SPE thresholds calibrated on normal validation),
+  Isolation Forest (on PCA-whitened subspace), Random Forest + XGBoost classifiers.
+- Detection evaluation at point and window level; window thresholds are calibrated
+  separately so "any sample in window" does not inflate false alarms.
+- Classification metrics: macro/per-class F1, confusion matrix, confused pairs, OVR
+  ROC-AUC/PR-AUC, unknown-rate, threshold sweep.
+- RCA: deviation ranking, SHAP (TreeExplainer), model importance vs ground-truth causes.
+- Test results: PCA window F1 0.883 / FPR 0.017; IF window F1 0.516 / FPR 0.009;
+  RF macro-F1 0.908; XGB macro-F1 0.938; SHAP top-1 ≈0.92–0.95, top-5 0.99.
+- Fixed an RCA hit-rate double-counting bug found while reviewing the first metrics run.
+
 ### 2026-12-19 — M1 Simulator + M2 Preprocessing
 - Implemented the process simulator: 24 latent drivers, 28 sensors, 3 operating modes,
   12 fault families, seeded per run, ground-truth cause sensors recorded.

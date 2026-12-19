@@ -20,8 +20,8 @@ from .spec import (
     NORMAL_FAULT_ID,
     NORMAL_FAULT_NAME,
     OPERATING_MODES,
-    SENSORS,
     SENSOR_NAMES,
+    SENSORS,
     fault_family,
     fault_name,
 )
