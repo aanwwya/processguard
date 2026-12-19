@@ -28,6 +28,8 @@ backend/artifacts/
 *.parquet
 *.joblib
 *.pkl
+*.db
+*.sqlite3
 
 # Keep placeholder files so empty dirs are tracked
 !backend/data/raw/.gitkeep

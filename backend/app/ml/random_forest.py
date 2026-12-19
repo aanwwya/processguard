@@ -17,7 +17,11 @@ def fit_random_forest(
     n_estimators: int = 300,
     unknown_threshold: float = 0.5,
 ) -> FaultClassifier:
-    """Train a class-balanced Random Forest on window features."""
+    """Train a class-balanced Random Forest on window features.
+
+    Training uses all cores, but the fitted model is pinned to one job for
+    inference because thread-pool overhead dominates single-row prediction.
+    """
     model = RandomForestClassifier(
         n_estimators=n_estimators,
         class_weight="balanced",
@@ -25,6 +29,7 @@ def fit_random_forest(
         n_jobs=-1,
     )
     model.fit(X, y)
+    model.n_jobs = 1
     return FaultClassifier(
         model=model,
         feature_names=list(feature_names),

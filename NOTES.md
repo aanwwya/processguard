@@ -42,6 +42,32 @@ measurement is recorded here. Newest entries go at the top of their section.
 
 ## Progress log
 
+### 2026-12-19 — M7 API, DB, scripts, benchmarks
+- SQLAlchemy metadata models: `DatasetRecord`, `ModelRecord`, `Experiment`, `BenchmarkRecord`
+  (`app/db/models.py`); engine/session + FastAPI dependency (`app/db/database.py`);
+  auto-seed of models/dataset from artifacts (`app/db/seed.py`).
+- Services: `model_service` (cached artifact loaders), `dataset_service` (CRUD,
+  summaries, sensors, runs, time series, records, validated CSV upload), `anomaly_service`
+  (PCA/IF scoring, summary + point metrics, threshold sweep, detection runs),
+  `diagnosis_service` (window → classifier probs → SHAP contributors → deviations →
+  correlated changes, persisted diagnosis runs).
+- API routers (`/api`): datasets (+ `/runs`, `/timeseries`, `/records`, `/upload`),
+  detection (+ `/scores`, `/observations`, `/threshold-sweep`), diagnosis (+
+  `/explanation`), models (+ `/metrics`), experiments (list/get/create), benchmarks
+  (+ `/latest`), overview; health at `/health`.
+- Scripts: `scripts.bootstrap` (idempotent data → artifacts → DB seed → demo runs),
+  `scripts.eda`, `scripts.evaluate`, `scripts.benchmark`; added `run.ps1` launcher and
+  `.env.example`.
+- Benchmark results (see `docs/benchmarks.md`): single-input p95 — PCA 1.94 ms,
+  Isolation Forest 41.5 ms, RF 58.1 ms (n_jobs pinned to 1 after fit: 103 → 58 ms),
+  XGBoost 7.8 ms; batch throughput — PCA ~644k rows/s, IF ~28k rows/s, RF ~6k rows/s,
+  XGB ~48k rows/s; RF SHAP is ~0.8 s/window vs XGB ~18 ms (documented tradeoff; diagnosis
+  defaults to XGBoost).
+- Fixed: JSON columns cannot hold datetimes (strip `created_at` from experiment summary);
+  IF scoring now computes `score()` once instead of twice (~2× faster).
+- `pytest`: 28 passing (unit + API integration with in-memory SQLite); `ruff` and `mypy`
+  clean.
+
 ### 2026-12-19 — M3–M6 ML models, evaluation, explainability
 - Implemented PCA monitor (T²/SPE thresholds calibrated on normal validation),
   Isolation Forest (on PCA-whitened subspace), Random Forest + XGBoost classifiers.
@@ -78,15 +104,17 @@ _Filled in by `scripts/benchmark.py` once models exist. See `docs/benchmarks.md`
 
 ## Known issues / TODO
 
-- [ ] Implement simulator (M1).
-- [ ] Implement preprocessing pipeline (M2).
-- [ ] PCA monitoring (M3).
-- [ ] Isolation Forest (M4).
-- [ ] RF + XGBoost (M5).
-- [ ] Explainability + RCA evaluation (M6).
-- [ ] API + DB (M7).
+- [x] Implement simulator (M1).
+- [x] Implement preprocessing pipeline (M2).
+- [x] PCA monitoring (M3).
+- [x] Isolation Forest (M4).
+- [x] RF + XGBoost (M5).
+- [x] Explainability + RCA evaluation (M6).
+- [x] API + DB (M7).
 - [ ] Frontend (M8).
 - [ ] Benchmarks + polish (M9).
+- [ ] GitHub Actions CI workflow.
+- [ ] README polish (diagram, screenshots, results, quickstart verified).
 
 ---
 
